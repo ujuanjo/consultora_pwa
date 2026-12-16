@@ -1,0 +1,19 @@
+{
+  "name": "consultora-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm run install:app && npm run install:api",
+    "install:app": "cd app && npm install",
+    "install:api": "cd api && npm install",
+    "start:app": "cd app && npm run start",
+    "build:app": "cd app && npm run build",
+    "test:app": "cd app && npm run test",
+    "start:api": "cd api && npm run start",
+    "start:api:dev": "cd api && npm run start:dev",
+    "build:api": "cd api && npm run build",
+    "test:api": "cd api && npm run test",
+    "test:e2e:api": "cd api && npm run test:e2e",
+    "lint:api": "cd api && npm run lint"
+  }
+}
