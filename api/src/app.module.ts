@@ -7,6 +7,7 @@ import { CatalogosModule } from './catalogos/catalogos.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { ProyectosModule } from './proyectos/proyectos.module';
 import { FotografiaModule } from './fotografia/fotografia.module';
+import { FotografiasModule } from './fotografias/fotografias.module';
 
 @Module({
 imports: [
@@ -31,6 +32,7 @@ imports: [
     UsuariosModule,
     ProyectosModule,
     FotografiaModule,
+    FotografiasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
