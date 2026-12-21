@@ -6,11 +6,15 @@ import { AppService } from './app.service';
 import { CatalogosModule } from './catalogos/catalogos.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { ProyectosModule } from './proyectos/proyectos.module';
-import { FotografiaModule } from './fotografia/fotografia.module';
 import { FotografiasModule } from './fotografias/fotografias.module';
+import { PrediosModule } from './predios/predios.module';
+import { CalicatasModule } from './calicatas/calicatas.module';
+import { MuestrasModule } from './muestras/muestras.module';
+import { HorizontesModule } from './horizontes/horizontes.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-imports: [
+  imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
@@ -31,8 +35,14 @@ imports: [
     CatalogosModule,
     UsuariosModule,
     ProyectosModule,
-    FotografiaModule,
     FotografiasModule,
+    PrediosModule,
+    CalicatasModule,
+    MuestrasModule,
+    HorizontesModule,
+    MuestrasModule,
+    HorizontesModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

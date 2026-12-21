@@ -1,34 +1,41 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { UsuariosService } from './usuarios.service';
-import { CreateUsuarioDto } from './dto/create-usuario.dto';
-import { UpdateUsuarioDto } from './dto/update-usuario.dto';
+import { FirebaseAuthGuard } from '../auth/firebase-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('usuarios')
+@UseGuards(FirebaseAuthGuard)
 export class UsuariosController {
-  constructor(private readonly usuariosService: UsuariosService) {}
+	
+	constructor(private readonly usuariosService: UsuariosService) { }
 
-  @Post()
-  create(@Body() createUsuarioDto: CreateUsuarioDto) {
-    return this.usuariosService.create(createUsuarioDto);
-  }
+	@Post('sync')
+	syncUser(
+		@Req() req: any,
+		@Body() body?: { nombre_usuario?: string; apellido_usuario?: string },
+	) {
+		return this.usuariosService.syncUser(req.firebaseUser, body);
+	}
 
-  @Get()
-  findAll() {
-    return this.usuariosService.findAll();
-  }
+	@Get()
+	@UseGuards(RolesGuard)
+	@Roles('Administrador', 'Revisor')
+	findAll() {
+		return this.usuariosService.findAll();
+	}
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.usuariosService.findOne(+id);
-  }
+	@Patch(':id/rol')
+	@UseGuards(RolesGuard)
+	@Roles('Administrador')
+	updateRol(@Param('id') id: string, @Body('id_rol') id_rol: number) {
+		return this.usuariosService.updateRol(id, id_rol);
+	}
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUsuarioDto: UpdateUsuarioDto) {
-    return this.usuariosService.update(+id, updateUsuarioDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.usuariosService.remove(+id);
-  }
+	@Delete(':id')
+	@UseGuards(RolesGuard)
+	@Roles('Administrador')
+	remove(@Param('id') id: string) {
+		return this.usuariosService.remove(id);
+	}
 }
