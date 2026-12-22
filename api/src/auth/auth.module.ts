@@ -8,6 +8,6 @@ import { UsuariosModule } from '../usuarios/usuarios.module';
 @Module({
     imports: [UsuariosModule],
     providers: [FirebaseAdminProvider, FirebaseAuthGuard, RolesGuard],
-    exports: [FirebaseAdminProvider, FirebaseAuthGuard, RolesGuard],
+    exports: [FirebaseAdminProvider, FirebaseAuthGuard, RolesGuard, UsuariosModule],
 })
 export class AuthModule {}

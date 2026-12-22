@@ -8,13 +8,13 @@ export const FirebaseAdminProvider: Provider = {
 
     useFactory: () => {
 
-        const serviceAccountPath = path.resolve(
+        const serviceAccountPath = path.resolve (
             process.cwd(),
             'firebase-adminsdk.json',
         );
-        
+
         return getApps().length
             ? getApps()[0]
-            : initializeApp({ credential: cert(serviceAccountPath) });
+            : initializeApp ({ credential: cert(serviceAccountPath) });
     }
 }

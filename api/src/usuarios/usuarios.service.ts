@@ -22,6 +22,7 @@ export class UsuariosService {
 
 	//registro de user x primera vez 
 	async syncUser(firebaseUser: any, body?: { nombre_usuario?: string; apellido_usuario?: string }) {
+
 		const existe = await this.findOneById(firebaseUser.uid);  
 		if (existe) return existe;  
 
@@ -35,11 +36,16 @@ export class UsuariosService {
 
 		await this.usuarioRepo.save(nuevo);
 		return this.findOneById(firebaseUser.uid);
-  	}
+	}
+	
+	
 	//para que admin pueda obtener todos los usuarios registrados
 	findAll() {
+
 		return this.usuarioRepo.find({ order: { nombre_usuario: 'ASC' } });
 	}
+	
+	
 	//para que admin pueda actualizar rol user
 	async updateRol(id_usuario: string, id_rol: number) {
 		const usuario = await this.findOneById(id_usuario);

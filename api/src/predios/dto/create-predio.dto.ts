@@ -1,1 +1,7 @@
-export class CreatePredioDto {}
+
+
+
+export class CreatePredioDto {
+
+    
+}
