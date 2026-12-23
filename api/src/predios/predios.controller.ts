@@ -1,34 +1,41 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Req, ParseUUIDPipe } from '@nestjs/common';
 import { PrediosService } from './predios.service';
 import { CreatePredioDto } from './dto/create-predio.dto';
-import { UpdatePredioDto } from './dto/update-predio.dto';
+import { FirebaseAuthGuard } from '../auth/firebase-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('predios')
+@UseGuards(FirebaseAuthGuard, RolesGuard)
 export class PrediosController {
-  constructor(private readonly prediosService: PrediosService) {}
+	constructor(private readonly prediosService: PrediosService) {}
 
-  @Post()
-  create(@Body() createPredioDto: CreatePredioDto) {
-    return this.prediosService.create(createPredioDto);
-  }
+	@Post()
+	@Roles('Consultor')
+	create(@Body() createPredioDto: CreatePredioDto, @Req() req: any) {
+		return this.prediosService.crearPredio(createPredioDto, req.user);
+	}
 
-  @Get()
-  findAll() {
-    return this.prediosService.findAll();
-  }
+	@Get('proyecto/:idProyecto')
+	@Roles('Consultor', 'Revisor')
+	findAllByProyect(@Param('idProyecto', ParseUUIDPipe) id: string, @Req() req: any) {
+		return this.prediosService.obtenerPrediosDelProyecto(id, req.user);
+	}
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.prediosService.findOne(+id);
-  }
+	@Get(':id')
+	@Roles('Consultor', 'Revisor')
+	findOne(@Param('id', ParseUUIDPipe) id: string, @Req() req:any) {
+		return this.prediosService.obtenerPredio(id, req.user);
+	}
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePredioDto: UpdatePredioDto) {
-    return this.prediosService.update(+id, updatePredioDto);
-  }
+	// @Patch(':id')
+	// update(@Param('id') id: string, @Body() updatePredioDto: UpdatePredioDto) {
+	// 	return this.prediosService.update(+id, updatePredioDto);
+	// }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.prediosService.remove(+id);
-  }
+	@Delete(':id')
+	@Roles('Consultor')
+	remove(@Param('id', ParseUUIDPipe) id: string, @Req() req:any) {
+		return this.prediosService.eliminarPredio(id, req.user);
+	}
 }

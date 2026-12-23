@@ -8,5 +8,8 @@ import { ProyectoEntity } from './entities/proyecto.entity';
   imports:[TypeOrmModule.forFeature([ProyectoEntity])], 
   controllers: [ProyectosController],
   providers: [ProyectosService],
+  //necesito exportar esto para hacer la validación de verificar el proyecto dentro de 
+  //prediosservice, usaré el método obtenerProyecto padre>hijo
+  exports: [ProyectosService]
 })
 export class ProyectosModule {}
