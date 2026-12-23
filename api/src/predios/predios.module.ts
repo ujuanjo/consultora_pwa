@@ -9,5 +9,6 @@ import { ProyectosModule } from '../proyectos/proyectos.module';
   imports:[TypeOrmModule.forFeature([PredioEntity]), ProyectosModule], //importo proyectosmodule para poder hacer uso de obtenerProyecto
   controllers: [PrediosController],
   providers: [PrediosService],
+  exports: [PrediosService]
 })
 export class PrediosModule {}

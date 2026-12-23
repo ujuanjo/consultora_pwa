@@ -24,7 +24,7 @@ export class CalicataEntity {
     huso_geografico: string;
 
     @Column({ name: 'precision_gps', type: 'numeric', precision: 8, scale: 2 })
-    precison_gps: string;
+    precision_gps: string;
 
     @Column({ name: 'fecha_hora', type: 'timestamp' })
     fecha_hora: Date;
