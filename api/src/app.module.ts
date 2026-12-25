@@ -12,6 +12,8 @@ import { CalicatasModule } from './calicatas/calicatas.module';
 import { MuestrasModule } from './muestras/muestras.module';
 import { HorizontesModule } from './horizontes/horizontes.module';
 import { AuthModule } from './auth/auth.module';
+import { ReportesModule } from './reportes/reportes.module';
+import { ReportesModule } from './reportes/reportes.module';
 
 @Module({
   imports: [
@@ -43,6 +45,7 @@ import { AuthModule } from './auth/auth.module';
     MuestrasModule,
     HorizontesModule,
     AuthModule,
+    ReportesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
