@@ -13,7 +13,7 @@ export class FotografiaEntity {
     @Column({ name: 'url_foto', length: 500 })
     url_foto: string;
 
-    @Column({ name: 'descripcion_foto', length: 255 })
+    @Column({ name: 'descripcion_foto', length: 255, nullable:true })
     descripcion_foto: string;
 
     @Column({ name: 'id_calicata', length: 36 })
