@@ -1,3 +1,4 @@
+//activamos servicio httpclient con el interceptor https://v19.angular.dev/guide/http/interceptors
 import { ApplicationConfig, provideZoneChangeDetection, isDevMode } from '@angular/core';
 import { provideRouter } from '@angular/router';
 

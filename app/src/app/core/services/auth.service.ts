@@ -39,32 +39,36 @@ export class AuthService {
 
     //ENVIAR CREDENCIALES A FIREBASE(SIGNWITHEMAILANDPASSWORD), si son válidad se ejecuta función cargarPerfilBackend() que  trae datos user desde pg
     async loginConEmail(email: string, password: string): Promise<void> {
+        
         await signInWithEmailAndPassword(this.auth, email, password);
+        
         await this.cargarPerfilBackend();
+        
         this.redirigirSegunRol();
     }
 
 
     //registrarse con email
-    async registrarConEmail(
-        email: string,
-        password: string,
-        nombre_usuario: string,
-        apellido_usuario: string,
-    ): Promise<void> {
+    async registrarConEmail(email: string, password: string, nombre_usuario: string, apellido_usuario: string): Promise<void> {
+        
         await createUserWithEmailAndPassword(this.auth, email, password);
+        
         await this.cargarPerfilBackend({ nombre_usuario, apellido_usuario });
+        
         this.redirigirSegunRol();
     }
 
     // para ver si usuario está activo, si existe se solicita jwt token actualizado para enviarlo a la api
     async obtenerToken(): Promise<string | null> {
+        
         const user = this.auth.currentUser;
+        
         return user ? await user.getIdToken() : null;
     }
 
     // hacer peticion http get usuario a la api
     async cargarPerfilBackend(datosRegistro?: {nombre_usuario?: string; apellido_usuario?: string;}): Promise<Usuario | null> {
+        
         try {
         const perfil = await firstValueFrom(
             this.http.post<Usuario>(
@@ -90,20 +94,31 @@ export class AuthService {
     
     //redirección según  rol usando rutas exclusivas de angular, que no están en la api
     redirigirSegunRol(): void {
+
         const rol = this.perfilUsuario()?.rol?.nombre_rol;
+
         if (rol === 'Administrador') {
-        this.router.navigate(['/admin']);
-        } else if (rol === 'Consultor' || rol === 'Revisor') {
-        this.router.navigate(['/proyectos']);
-        } else {
-        this.router.navigate(['/espera-aprobacion']);
+            this.router.navigate(['/admin']);
+        }
+        else if (rol === 'Consultor') {
+            this.router.navigate(['/proyectos']);
+        }
+        else if (rol === 'Revisor') { 
+            this.router.navigate(['/usuarios'])
+        }
+        else {
+            this.router.navigate(['/espera-aprobacion']);
         }
     }
 
     async cerrarSesion(): Promise<void> {
+    
         await signOut(this.auth);
+        
         localStorage.removeItem('perfil_offline');
+        
         this.perfilUsuario.set(null);
+        
         this.router.navigate(['/login']);
     }
 }
