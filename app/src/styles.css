@@ -4,10 +4,10 @@ Colores: en :root
 Se usará combinación de verde #08A12D con blanco, con esto se cumple el requisito de que la interfaz sea nítida en condiciones de terreno
 se necesita tambien texto oscuro de contraste, un color rojo para alertas y fondos suaves para badges
 
-necesito centrado responsivo en escritorio y ancho completo en disp movil
+para config centrado responsivo en escritorio y ancho completo en disp movil
 .page-container
 
-necesito el título arriba a la izquierda mientras que en la parte derecha irá el badge En Línea/Offline y botones cerrar sesión volver
+para config título arriba a la izquierda parte derecha badge En Línea/Offline y botones cerrar sesión volver
 .page-header
 
 
@@ -40,23 +40,421 @@ badges y alertas
 .status-online
 .error-msg
 .empty-state
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 */
+
+/* colores, tipografia y espaciado */
+:root {
+    /* color ppal para fondo botones, header */
+    --color-primario: #08A12D;
+    /* tono más oscuro del botón primario al pasar el cursor sobre los botones */
+    --color-primario-hoover: #066a1e;
+    /* otro tono de verde pero más suave para usar en cabeceras de listas y badges de estado conexión */
+    --color-acento-suave: #cbf3d4;
+    /* color de fondo de pantalla, tarjetas y ventanas modales */
+    --color-fondo:#ffff;
+    /* color texto, casi negro que favorece legibilidad */
+    --color-texto:#0e121d;
+    /* color bordes para delimitación filas tablas, y otros contornos necesarios  */
+    --color-borde:#b9bec5;
+    /* color para alertas,paara usarse en botones de eliminacion, y estado offline de la aplicación */
+    --color-alerta:#da1e1e;
+    /* complemento para el color alerta, para fondo badge offline y resaltado suave de botones de eliminacion */
+    --color-alerta-suave: #f37676;
+    /* redondeado de esquinas de botones, inputs, tarjetas y modals */
+    --radio-borde: 12px;
+    /* fuentes usadas, se decido hacer uso de pila de fuentes nativas, solo se usará un tipo de familia por dispositivo,
+    tampoco se hará uso de otras familias de fuentes secundarias, para mantener la interfaz lo más limpia visualmente */
+    --fuente-principal: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* reset css global unificando el modelo de caja eliminando los bordes y margenes por defecto que tienen los navegadores web y movil */
+* {
+    /* se incluye el relleno y margenes dentro del ancho y alto total del navegador  */
+    box-sizing: border-box;
+    /* eliminamos márgenes auto de los navegadores */
+    margin:0;
+    /* eliminamos los rellenos auto de los navegadores */
+    padding: 0;
+
+}
+
+/* estilos base tipograficos del contenido de la app */
+body {
+    /* familia de fuente usada, se trae a la definida en :root */
+    font-family:var(--fuente-principal);
+    /* color de fondo*/
+    background-color: var(--color-fondo);
+    /* color del texto */
+    color: var(--color-texto);
+    /* tamaño fuente, se usa rem en vez de px porque requerimos unidades flexibles para la responsividad */
+    font-size: 1rem;
+    /* separación */
+    line-height: 1.5;
+}
+
+/* inmediatamente definimos que lo otros elementos de la interfaz deben heredar estas propiedades de tipografias */
+button, input, select, textarea{
+    font-family: inherit;
+}
+
+/* será el contenedor responsivo ppal de la paágina, con ancho completo para telófonos y centrado en escritorio */
+.contenedor.pagina{
+    /* se ocupa todo el ancho disponible en telefonos sin exceder los 60rem */
+    width:100%;
+    max-width: 60rem;
+    /* se ocupa al menos la altura completa de la ventana del telefono, se utilza unidad relativa viewportheight*/
+    min-height: 100vh;
+    /* centro horizontal automático del contenedor */
+    margin: 0 auto;
+    /* relleno escalable, se tiene cuidado de no pasar mas de5.5rem para que no se tapen botones flotantes*/
+    padding: 1.25rem 1rem 5,5rem;
+    /* color de fondo definido en :root */
+    background-color: var(--color-fondo);
+    /* referencia para elementos posicionados dentro de la página */
+    position: relative;
+}
+/* se adapta el contenedor.pagina para pantallas de escritorio o de dispotivos móviles medianos como tablets,
+pantallas mayores o iguales a 768px */
+@media (min-width: 768px){
+    .contenedor.pagina{
+        /* para separar bordes sup e inf de la ventana  */
+        margin: 15rem auto;
+        /*  se ajusta altura mínima contenedor descontando margenes verticales 100vh (100% del alto visible pantalla - 1.5 rem sup -1.5rem inf*/
+        min-height: calc(100vh -3rm);
+        /* grosor borde con color definido en root */
+        border: 1.5px solid var(--color-borde);
+        /* radio borde definido en :root */
+        border-radius: var(--radio-borde);
+        /* para aumentar espacio interno en pantallas mas amplias */
+        padding: 2rem 2.25rem 6rem
+        
+    }
+}
+
+/* acá irán los títulos, el estado de red y el botón de acción para cerrar sesión o volver a página anterior cuando corresponda */
+.cabecera-pagina{
+    /* con esto distribuimos título y acciones en extremos opuestos */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* elementos cabecera podrán bajar si pantalla dispositivo es muy angosta  */
+    flex-wrap: wrap;
+    gap:1rem;
+    /* espacio interno inferior y línea divisoria con color definido en :root */
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-acento-suave);
+}
+/* detallamos los componentes de la cabecera: el título-pagina, cabecera-acciones(botones cerrarsesión y volver, 
+cabecera-estado que alineará badge online/offline que se alineara con cabecera-acciones*/
+.titulo-pagina {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-texto)
+}
+.cabecera-acciones{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap:0.45rem;
+}
+.cabecera-estado{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* botones / íconos interactivos */
+
+
+/* Base compartida para botones rectangulares (actúa también como botón secundario blanco) */
+.boton {
+    /* para alinear texto e icono  */
+    display: inline-flex;
+    /*  centra verticamente texto icono en el boton*/
+    align-items: center;
+    /*  centra horizontalmnet texto icono en el boton*/
+    justify-content: center;
+    /*  separacion uniforme texto - icono botón */
+    gap: 0.45rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--radio-borde);
+    border: 1.5px solid var(--color-borde);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* efecto botón al pasar por encima */
+.boton:hover:not(:disabled) {
+    background-color: var(--color-acento-suave);
+    border-color: var(--color-primario);
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Modificador para acción principal en verde #08A12D */
+.boton-primario {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-fondo);
+}
+
+/* para cuando tenga boton desactivado por ejemplo cuando no permita enviar formulario porque falta un campo obligatorio */
+.boton-primario:hover:not(:disabled) {
+    background-color: var(--color-primario-hoover);
+    border-color: var(--color-primario-hoover);
+}
+
+/* botón flotante para crear nuevos proyectos, predios, calicatas y horizontes */
+.boton-flotante {
+    /* fijado en la ventana */
+    position: fixed;
+    /* Separación desde borde inf pantalla */
+    bottom: 1.5rem;
+    /* Separación desde borde derecho pantalla */
+    right: 1.5rem;
+    /* paara quedar encima de filas lista */
+    z-index: 100;
+    /* para alinear texto e icono */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* area táctil botón */
+    padding: 0.8rem 1.35rem;
+    /* sin borde y redondeado */
+    border: none;
+    border-radius: 999px;
+    /* colores y tamaño fuente */
+    background-color: var(--color-primario);
+    color: var(--color-fondo);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+/* cambiar color del botón flotante al pasar por encima */
+.boton-flotante:hover {
+    background-color: var(--color-primario-hoover);
+}
+
+/* Botón limpio solo ícono o ícono + etiqueta >cerrar sesión, volver, eliminar etc */
+.boton-icono {
+    /* props similares a anteriores */
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.35rem 0.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--color-texto);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* cambio tono del botón al pasar por encima */
+.boton-icono:hover {
+    background-color: var(--color-acento-suave);
+    color: var(--color-primario-hoover);
+}
+/* cambio tonopara botones de eliminar */
+.boton-icono.peligro:hover {
+    background-color: var(--color-alerta-suave);
+    color: var(--color-alerta);
+}
+
+/* para enlace de texto subrayado como ver detalles, registrarse, etc */
+.enlace-accion {
+    background: none;
+    border: none;
+    color: var(--color-primario);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* listas de registros */
+
+/* alineacion listas */
+.lista-cabecera,
+.lista-fila {
+    /* para las comunas de proyecto, predios */
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0.5rem;
+}
+
+/* Estilo distintivo del encabezado de la lista con borde inferior verde suave */
+.lista-cabecera {
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-acento-suave);
+}
+
+/* para separar filas datos */
+.lista-fila {
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* para agrupar botones de ultima columna */
+.fila-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* tajeta horizonte y detalles calicata*/
+.tarjeta {
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+    border: 1.5px solid var(--color-borde);
+    /* Borde izquierdo destacado en verde primario para identificar cada bloque */
+    border-left: 4px solid var(--color-primario);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-fondo);
+}
+
+/* grilla responsiva 1 para telefonos, 2 para tablets y 3 para escritorio */
+.grilla-responsiva {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .grilla-responsiva {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .grilla-responsiva {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* Modals y formularios */
+
+.modal-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(14, 18, 29, 0.5);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-tarjeta {
+    width: 100%;
+    max-width: 34rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-fondo);
+}
+
+.modal-tarjeta.ancha {
+    max-width: 48rem;
+}
+
+.modal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--color-acento-suave);
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+}
+
+@media (min-width: 540px) {
+    .campo-formulario.en-linea {
+        display: grid;
+        grid-template-columns: 11.5rem 1fr;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}
+
+label {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1.5px solid var(--color-borde);
+    border-radius: 0.5rem;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+
+/* Badges de estado de red (En línea / Offline) */
+
+
+.estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.estado-online {
+    background-color: var(--color-acento-suave);
+    color: var(--color-primario-hoover);
+}
+
+.estado-offline {
+    background-color: var(--color-alerta-suave);
+    color: var(--color-alerta);
+}
+
+/* Mensajes de error y pantallas sin registros */
+.mensaje-error {
+    margin-top: 0.35rem;
+    color: var(--color-alerta);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.estado-vacio {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 1rem;
+    opacity: 0.7;
+}
