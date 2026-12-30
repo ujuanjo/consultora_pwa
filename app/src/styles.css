@@ -60,6 +60,8 @@ badges y alertas
     --color-alerta:#da1e1e;
     /* complemento para el color alerta, para fondo badge offline y resaltado suave de botones de eliminacion */
     --color-alerta-suave: #f37676;
+    /* color fondo modal */
+    --color-fondo-modal: #10142080;;
     /* redondeado de esquinas de botones, inputs, tarjetas y modals */
     --radio-borde: 12px;
     /* fuentes usadas, se decido hacer uso de pila de fuentes nativas, solo se usará un tipo de familia por dispositivo,
@@ -345,34 +347,49 @@ cabecera-estado que alineará badge online/offline que se alineara con cabecera-
 /* Modals y formularios */
 
 .modal-fondo {
+    /* para fijar capa aunque se haga scroll */
     position: fixed;
+    /* forma resumida de escribir top 0; right: 0; bottom: 0; left: 0; estirando el fondo en toda la pantalla del navegador */
     inset: 0;
+    /* modal en primer plano */
     z-index: 1000;
-    background-color: rgba(14, 18, 29, 0.5);
+    /* color fondo */
+    background-color: var(--color-fondo-modal);
+    /* difumina resto de la ventana */
     backdrop-filter: blur(3px);
+    /* caja flexible para alinear cuadro del modal */
     display: flex;
+    /* centra modal vericalmente */
     align-items: center;
+    /* centra modal horizontalmente */
     justify-content: center;
     padding: 1rem;
 }
-
+/* contenido del modal */
 .modal-tarjeta {
+    /* para disp moviles ocupa el 100% ancho, descontando el padding de 1rem del fondo */
     width: 100%;
+    /* para dispositivos con pantalla mas ancha establece limita para que no se estire demasiado */
     max-width: 34rem;
+    /* lo mismo para altura que sea el 90% de la altura del navegador */
     max-height: 90vh;
+    /* con esto activo actumaticamente barra desplazamiento vertical en caso de que los formularios que irán en el modal son muy largos */
     overflow-y: auto;
     padding: 1.5rem;
     border: 2px solid var(--color-primario);
     border-radius: var(--radio-borde);
     background-color: var(--color-fondo);
 }
-
+/* modal para los formularios mas grandes */
 .modal-tarjeta.ancha {
     max-width: 48rem;
 }
 
+/* titulo del modal y boton para cerrarlo */
 .modal-cabecera {
+    /* titulo y x en misma linea */
     display: flex;
+    /* situa titulo y x en espacios opuestos  */
     justify-content: space-between;
     align-items: center;
     padding-bottom: 0.75rem;
@@ -380,13 +397,18 @@ cabecera-estado que alineará badge online/offline que se alineara con cabecera-
     border-bottom: 2px solid var(--color-acento-suave);
 }
 
+/* alinea los campos del formulario dentro del modal envuelve cada par de <label> + <input>/<select> */
 .campo-formulario {
+    /* activa caja flexible */
     display: flex;
+    /* para etqiyeta arriba y el input/select abajo, esto para disp moviles */
     flex-direction: column;
+    /* separacion vertical label e input */
     gap: 0.35rem;
+    /* espacio margen */
     margin-bottom: 0.9rem;
 }
-
+/* en el caso de las pantallas + grandes el par etiqueta-label se hará horizontal */
 @media (min-width: 540px) {
     .campo-formulario.en-linea {
         display: grid;
@@ -396,6 +418,7 @@ cabecera-estado que alineará badge online/offline que se alineara con cabecera-
     }
 }
 
+/* estilo unificado para etiquetas, inputs, select y text areas */
 label {
     font-size: 0.95rem;
     font-weight: 600;
@@ -413,6 +436,7 @@ textarea {
     font-size: 1rem;
 }
 
+/* estilo cuando se está trabajando dentro del input, select o textareas */
 input:focus,
 select:focus,
 textarea:focus {
@@ -425,26 +449,29 @@ textarea:focus {
 
 
 .estado-badge {
+    /* para alinear punto y texto en la misma linea */
     display: inline-flex;
+    /* para centrar verticalmente el punto y letras */
     align-items: center;
+    /* separacion punto y letras */
     gap: 0.35rem;
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 600;
 }
-
+/* variación estado online */
 .estado-online {
     background-color: var(--color-acento-suave);
     color: var(--color-primario-hoover);
 }
-
+/* variación offline */
 .estado-offline {
     background-color: var(--color-alerta-suave);
     color: var(--color-alerta);
 }
 
-/* Mensajes de error y pantallas sin registros */
+/* mensajes error y pantallas sin registros*/
 .mensaje-error {
     margin-top: 0.35rem;
     color: var(--color-alerta);
