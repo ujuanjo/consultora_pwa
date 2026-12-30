@@ -1,1 +1,62 @@
-/* You can add global styles to this file, and also import other style files */
+/* catastro inicial de elementos del prototipo que sean repetidos para establecer selectores que se usarán en los estilos globales */
+/*  
+Colores: en :root
+Se usará combinación de verde #08A12D con blanco, con esto se cumple el requisito de que la interfaz sea nítida en condiciones de terreno
+se necesita tambien texto oscuro de contraste, un color rojo para alertas y fondos suaves para badges
+
+necesito centrado responsivo en escritorio y ancho completo en disp movil
+.page-container
+
+necesito el título arriba a la izquierda mientras que en la parte derecha irá el badge En Línea/Offline y botones cerrar sesión volver
+.page-header
+
+
+Botones e iconos: 
+
+.btn-primary  
+.btn-outline-primary 
+.fab-add  flotante para crear proyectos, predios, calicatas, horizontes
+.btn-danger-icon
+.icon-action
+.btn-danger-action
+
+filas para listar usuarios, proyectos predios
+.list-header
+.list-row
+
+tarjetas con grid-2 grid-3 adaptables a pantallas
+.horizonte-card
+
+modales y formularios
+.modal-backdrop modal en primer plano con fondo semitrasparente
+.modal-card para establecer los bordes redondeados con el botón de x
+
+para alinear etiquetas en formularios
+.form-row
+.form-row-online
+
+badges y alertas
+.status-offline
+.status-online
+.error-msg
+.empty-state
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/
